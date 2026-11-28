@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>튼튼 이 연구소 | 어게인 실험과학 수학학원</title>
+<meta name="description" content="앞니 · 송곳니 · 어금니 세기, 법랑질 · 상아질 · 치수, 충치가 생기는 까닭과 막는 법을 직접 살펴봐요">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fffaf0; --sea:#dfe8fb; --blue:#3f6fd8; --blue-d:#2a4fa6;
+  --sand2:#ffd666; --sand-d:#e0b52e;
+  --ink:#33414f; --sub:#6c7a8a; --line:#e6dcc4; --ok:#2fb36b; --ok-d:#177a45; --coral:#ff8a7a;
+  --lab:#eef3ff; --lab2:#d3def6;
+  /* 빛 색 */
+  --laser:#ff2d2d; --laser-d:#b3121b; --laser-l:#ffe3e1;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:500}
+body{min-height:100vh;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+
+.bbtn{font-family:"Jua",sans-serif;font-size:22px;min-height:60px;padding:10px 28px;color:#fff;background:var(--blue);border-radius:999px;
+  box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),0 5px 0 var(--blue-d);word-break:keep-all;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.bbtn:active{transform:translateY(3px)}
+.bbtn.sand{background:var(--sand2);color:#5a4300;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08),0 5px 0 var(--sand-d)}
+.bbtn[hidden]{display:none}
+.bbtn:disabled{opacity:.45;transform:none}
+
+header{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 3px 0 var(--line);padding:10px 16px}
+.head-in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.titles{flex:1;min-width:0}
+.titles .brand{font-family:"Jua",sans-serif;font-size:15px;color:var(--sub)}
+.titles h1{margin:0;font-family:"Jua",sans-serif;font-weight:400;font-size:clamp(24px,4vw,34px);color:var(--blue);line-height:1.1}
+.share{font-size:19px;min-height:54px;padding:8px 22px;flex:none}
+
+nav{max-width:1000px;width:100%;margin:14px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tab{min-height:72px;border-radius:20px;background:#fff;font-family:"Jua",sans-serif;font-size:clamp(15px,2vw,18px);line-height:1.2;padding:6px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:3px solid transparent;box-shadow:0 3px 0 var(--line);word-break:keep-all}
+.tab .n{width:26px;height:26px;border-radius:50%;background:var(--sea);color:var(--blue-d);display:grid;place-items:center;font-size:15px}
+.tab.on{border-color:var(--blue);color:var(--blue-d)}
+.tab.done .n{background:var(--ok);color:#fff}
+.tab.done .n::after{content:"✓"}
+.tab.done .n span{display:none}
+
+main{flex:1;max-width:1000px;width:100%;margin:0 auto;padding:14px 16px 24px}
+.panel{display:none}
+.panel.on{display:block}
+.coach{font-family:"Jua",sans-serif;font-size:clamp(19px,2.6vw,24px);line-height:1.4;background:#fff;border-radius:22px;padding:14px 18px;box-shadow:0 3px 0 var(--line);word-break:keep-all;min-height:62px}
+.coach b{color:var(--blue-d);font-weight:400}
+.stage{position:relative;margin-top:12px;background:var(--lab);border-radius:26px;overflow:hidden;box-shadow:inset 0 0 0 4px var(--lab2)}
+.stage svg{display:block;width:100%;height:auto;max-height:62vh}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.status{margin-top:12px;text-align:center;font-family:"Jua",sans-serif;font-size:clamp(19px,2.6vw,23px);line-height:1.35;word-break:keep-all;min-height:62px}
+.status b{color:var(--laser-d);font-weight:400}
+
+/* 고르기 단추 */
+.seg{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.seg .lbl{width:100%;text-align:center;font-family:"Jua",sans-serif;font-size:17px;color:var(--sub)}
+.pick{min-height:56px;padding:8px 20px;border-radius:999px;background:#fff;border:3px solid var(--lab2);font-family:"Jua",sans-serif;font-size:20px;box-shadow:0 3px 0 var(--line);word-break:keep-all}
+.pick.on{border-color:var(--blue);background:#eaf0ff;color:var(--blue-d)}
+.pick.ray.on{border-color:var(--laser);background:var(--laser-l);color:var(--laser-d)}
+.slider{margin-top:14px;background:#fff;border-radius:22px;padding:12px 18px;box-shadow:0 3px 0 var(--line)}
+.slider .top{display:flex;justify-content:space-between;align-items:baseline;font-family:"Jua",sans-serif;font-size:18px;color:var(--sub);gap:8px}
+.slider .top b{font-weight:400;font-size:22px;color:var(--laser-d)}
+.slider input{width:100%;height:44px;accent-color:var(--laser);margin:4px 0 0}
+.slider .ends{display:flex;justify-content:space-between;font-weight:700;font-size:14px;color:var(--sub)}
+
+.card{margin-top:16px;background:#fff;border:4px solid var(--ok);border-radius:24px;padding:16px 20px;text-align:center;display:none}
+.card.on{display:block;animation:pop .5s}
+.card h3{margin:0 0 12px;font-family:"Jua",sans-serif;font-weight:400;font-size:clamp(22px,3vw,28px);line-height:1.4;color:var(--ok-d);word-break:keep-all}
+.card p{margin:0 0 12px;font-weight:700;font-size:18px;line-height:1.55;word-break:keep-all}
+@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:none;opacity:1}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.steps{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.steps i{width:14px;height:14px;border-radius:50%;background:var(--lab2)}
+.steps i.done{background:var(--ok)}
+
+/* 퀴즈 */
+.qz{background:#fff;border-radius:24px;padding:18px;box-shadow:0 3px 0 var(--line);margin-top:12px}
+.qz h3{margin:0 0 12px;font-family:"Jua",sans-serif;font-weight:400;font-size:clamp(21px,2.8vw,26px);line-height:1.4;word-break:keep-all}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{min-height:60px;border-radius:18px;background:var(--cream);border:3px solid var(--line);font-size:clamp(18px,2.3vw,20px);font-weight:700;padding:8px 14px;word-break:keep-all}
+.opt.right{background:#e3f7ec;border-color:var(--ok)}
+.opt.wrong{background:#ffe9e5;border-color:var(--coral);animation:shake .4s}
+.why{margin-top:10px;font-weight:700;display:none;word-break:keep-all;line-height:1.5;font-size:18px}
+.why.on{display:block}
+.why.good{color:var(--ok-d)}
+.why.bad{color:#b23a26}
+
+footer{background:#fff;box-shadow:0 -3px 0 var(--line);padding:14px 16px;text-align:center;font-family:"Jua",sans-serif;color:var(--sub);font-size:16px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;border-radius:999px;padding:12px 24px;font-family:"Jua",sans-serif;font-size:19px;transition:transform .25s;z-index:50;white-space:nowrap}
+.toast.on{transform:translateX(-50%)}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+@media (max-width:560px){
+  nav{gap:5px}.tab{min-height:66px;border-radius:14px;font-size:14px;padding:4px 2px}
+  .share{padding:8px 14px;font-size:16px;min-height:48px}
+  .pick{padding:8px 14px;font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* 튼튼 이 연구소 */
+.legend{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;margin-top:12px;font-family:"Jua",sans-serif;font-size:18px}
+.legend span{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px 14px;box-shadow:0 3px 0 var(--line)}
+.legend i{width:16px;height:16px;border-radius:5px;border:2px solid #8a97a8}
+.legend .sum{background:var(--blue);color:#fff}
+.tooth{cursor:pointer;stroke:#8a97a8;stroke-width:2}
+.tooth.sel{stroke:var(--blue-d);stroke-width:5}
+.layer{cursor:pointer;transition:filter .2s}
+.layer.sel{stroke:#ff8a00;stroke-width:6}
+.lbl2{font-family:"Jua",sans-serif;font-size:20px;cursor:pointer}
+.info{margin-top:12px;background:#fff;border-radius:22px;padding:14px 18px;box-shadow:0 3px 0 var(--line);font-weight:700;font-size:19px;line-height:1.55;word-break:keep-all;min-height:62px;text-align:center}
+.info b{font-family:"Jua",sans-serif;font-weight:400;font-size:24px;color:var(--blue-d)}
+.sub{margin:22px 0 0;font-family:"Jua",sans-serif;font-weight:400;font-size:clamp(21px,2.8vw,25px);color:var(--blue-d);text-align:center}
+.germ{cursor:pointer;transition:opacity .35s,transform .35s;transform-box:fill-box;transform-origin:center}
+.germ.gone{opacity:0;transform:scale(.2);pointer-events:none}
+.fadein{transition:opacity .6s}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <div class="titles">
+      <div class="brand">어게인 실험과학 수학학원</div>
+      <h1>튼튼 이 연구소</h1>
+    </div>
+    <button class="bbtn sand share" id="share">공유하기</button>
+  </div>
+</header>
+
+<nav id="tabs">
+  <button class="tab on"><span class="n"><span>1</span></span>이 세기</button>
+  <button class="tab"><span class="n"><span>2</span></span>이의 속</button>
+  <button class="tab"><span class="n"><span>3</span></span>충치 막기</button>
+  <button class="tab"><span class="n"><span>4</span></span>퀴즈</button>
+</nav>
+
+<main>
+<!-- 1. 이 세기 -->
+<section class="panel on">
+  <div class="coach">입을 크게 벌린 모습이에요. 위는 <b>위 이</b>, 아래는 <b>아래 이</b>예요.<br>이를 하나씩 눌러 보고, 아래 단추로 <b>유치</b>와 <b>어른 이</b>를 바꿔 보세요.</div>
+  <div class="seg"><button class="pick md on" data-m="baby">유치 (20개)</button><button class="pick md" data-m="adult">어른 이 (28개)</button><button class="pick md" data-m="wis">사랑니까지 (32개)</button></div>
+  <div class="stage">
+    <svg id="mouth" viewBox="0 0 400 420" role="img" aria-label="위 이와 아래 이를 위에서 본 그림">
+      <rect width="400" height="420" fill="#ffe9ec"/>
+      <text x="200" y="204" text-anchor="middle" font-family="Jua" font-size="18" fill="#c06a7a">▲ 위 이</text>
+      <text x="200" y="228" text-anchor="middle" font-family="Jua" font-size="18" fill="#c06a7a">▼ 아래 이</text>
+      <g id="teeth"></g>
+    </svg>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="info" id="s1">이를 하나 눌러 보세요.</div>
+  <div class="steps" id="st1"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="card" id="c1"><h3>사람의 이는 두 번 나요<br>유치 20개 → 영구치 28개 (사랑니까지 32개)</h3><p><b>앞니</b>는 음식을 끊어 자르고, <b>송곳니</b>는 찢고, <b>어금니</b>는 갈아 부숴요.<br>유치가 빠진 자리에는 영구치가 나요.<br>영구치는 빠지면 다시 나지 않아요.</p><button class="bbtn next">다음 활동</button></div>
+</section>
+
+<!-- 2. 이의 속 -->
+<section class="panel">
+  <div class="coach">이를 반으로 자른 모습이에요.<br>색깔이 다른 세 부분을 하나씩 눌러 보세요.</div>
+  <div class="stage">
+    <svg id="cut" viewBox="0 0 400 420" role="img" aria-label="이를 반으로 자른 그림"></svg>
+  </div>
+  <div class="info" id="s2">법랑질 · 상아질 · 치수를 눌러 보세요.</div>
+  <div class="steps" id="st2"><i></i><i></i><i></i></div>
+  <div class="card" id="c2"><h3>이는 법랑질 · 상아질 · 치수로 되어 있어요</h3><p><b>법랑질</b> : 이의 겉을 감싼 단단한 껍질 · 몸에서 가장 단단해요<br><b>상아질</b> : 법랑질 안쪽, 이의 대부분을 이루는 층<br><b>치수</b> : 이 한가운데, 신경과 핏줄이 있는 곳</p><button class="bbtn next">다음 활동</button></div>
+</section>
+
+<!-- 3. 충치 막기 -->
+<section class="panel">
+  <div class="coach">단단한 이에 왜 구멍이 생길까요?<br><b>다음</b> 단추를 눌러 충치가 생기는 차례를 살펴보세요.</div>
+  <div class="stage">
+    <svg id="decay" viewBox="0 0 400 420" role="img" aria-label="충치가 생겨 깊어지는 모습"></svg>
+  </div>
+  <div class="info" id="s3a"></div>
+  <div class="row"><button class="bbtn sand" id="dNext">사탕 먹기</button></div>
+
+  <h3 class="sub">칫솔 · 치실로 세균 없애기</h3>
+  <div class="coach">도구를 고르고 <b>뮤탄스균</b>을 눌러 닦아 보세요.<br>이 겉은 칫솔로, 이 사이는 치실로 닦아요.</div>
+  <div class="seg"><button class="pick tl on" data-t="brush">🪥 칫솔</button><button class="pick tl" data-t="floss">🧵 치실</button></div>
+  <div class="stage">
+    <svg id="clean" viewBox="0 0 400 260" role="img" aria-label="세균이 붙은 이 세 개"></svg>
+  </div>
+  <div class="status" id="s3b"></div>
+  <div class="steps" id="st3"><i></i><i></i></div>
+  <div class="card" id="c3"><h3>충치 : 세균이 만든 산에 이가 녹아 생긴 구멍</h3><p>뮤탄스균은 사탕 · 과자의 당을 먹고 산을 만들어요.<br>산은 겉의 법랑질부터 녹여 안으로 깊어져요.<br>칫솔로 이 겉을, 치실로 이 사이를 닦아 충치를 막아요.<br>불소 치약은 법랑질이 산에 잘 견디게 도와줘요.</p><button class="bbtn next">다음 활동</button></div>
+</section>
+
+<!-- 4. 퀴즈 -->
+<section class="panel">
+  <div class="coach">O인지 X인지 골라 보세요. 틀려도 다시 고를 수 있어요.</div>
+  <div id="quiz"></div>
+  <div class="card" id="c4"><h3>여섯 문제를 모두 풀었어요!<br>세균이 만든 산이 이를 녹이면 충치가 생겨요.<br>칫솔과 치실로 구석구석 닦아 이를 지켜요!</h3></div>
+</section>
+</main>
+
+<footer>어게인 실험과학 수학학원<br>교육문의 010.2976.5774</footer>
+<div class="toast" id="toast"></div>
+<canvas id="fx"></canvas>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent && parent.append(e); return e; };
+const D = Math.PI / 180;
+
+/* 소리 */
+let ac;
+function tone(f, d = .15, at = 0) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.16, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d);
+  } catch (e) {}
+}
+const good = () => [523, 659, 784].forEach((f, i) => tone(f, .2, i * .08));
+const bad = () => { tone(300, .18); tone(220, .25, .14); };
+const win = () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, .28, i * .1));
+
+/* 반짝이 */
+const cv = $('#fx'), cx = cv.getContext('2d'); let parts = [], fxOn = false;
+const COL = ['#ffd666', '#3f6fd8', '#7cc576', '#ff8f8f', '#2fb36b'];
+const fitFx = () => { cv.width = innerWidth; cv.height = innerHeight; };
+addEventListener('resize', fitFx); fitFx();
+function confetti() {
+  for (let i = 0; i < 90; i++) parts.push({ x: Math.random() * innerWidth, y: -Math.random() * 180, vx: Math.random() * 2 - 1, vy: 2 + Math.random() * 3, s: 6 + Math.random() * 5, c: COL[i % 5], life: 170 });
+  if (!fxOn) { fxOn = true; requestAnimationFrame(fxLoop); }
+}
+function fxLoop() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter(p => p.life-- > 0);
+  for (const p of parts) { p.x += p.vx; p.y += p.vy; cx.globalAlpha = Math.min(1, p.life / 25); cx.fillStyle = p.c; cx.fillRect(p.x, p.y, p.s, p.s / 2); }
+  cx.globalAlpha = 1;
+  if (parts.length) requestAnimationFrame(fxLoop); else { fxOn = false; cx.clearRect(0, 0, cv.width, cv.height); }
+}
+
+/* 탭 · 완료 · 공유 */
+const tabs = $$('.tab'), panels = $$('.panel');
+const show = i => { tabs.forEach((t, j) => t.classList.toggle('on', j === i)); panels.forEach((p, j) => p.classList.toggle('on', j === i)); scrollTo(0, 0); };
+tabs.forEach((t, i) => t.onclick = () => show(i));
+$$('.next').forEach(b => b.onclick = () => show(panels.indexOf(b.closest('.panel')) + 1));
+function finish(i) {
+  const c = $('#c' + (i + 1)); if (!c || c.classList.contains('on')) return;
+  c.classList.add('on');
+  setTimeout(() => c.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 200);
+  if (!tabs[i].classList.contains('done')) { tabs[i].classList.add('done'); win(); confetti(); } else good();
+}
+const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2000); };
+$('#share').onclick = async () => {
+  const url = location.href;
+  if (navigator.share) { try { await navigator.share({ title: '튼튼 이 연구소', text: '어게인 실험과학 수학학원 · 튼튼 이 연구소', url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); } catch (e) { const t = document.createElement('textarea'); t.value = url; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+  toast('주소가 복사됐어요');
+};
+const step = (id, n) => $$(id + ' i').forEach((e, k) => e.classList.toggle('done', k < n));
+const pickOne = (sel, b) => $$(sel).forEach(x => x.classList.toggle('on', x === b));
+
+/* ===== 1. 이 세기 ===== */
+(() => {
+  // 가운데에서 안쪽으로, 한쪽 턱 반쪽 차례 (×4 = 전체)
+  const KIND = {
+    inc: { name: '앞니', fill: '#dbe8ff', w: 22, job: '얇고 납작해 음식을 <b2>끊어 자르는</b2> 이예요. 사과를 베어 물 때 써요.' },
+    can: { name: '송곳니', fill: '#ffe7a8', w: 24, job: '끝이 뾰족해 음식을 <b2>찢는</b2> 이예요.' },
+    mol: { name: '어금니', fill: '#d8f3e2', w: 30, job: '씹는 면이 넓어 음식을 <b2>갈아 부수는</b2> 이예요.' },
+    wis: { name: '사랑니', fill: '#f3dcf5', w: 30, job: '가장 안쪽에 나는 큰어금니예요. 사람마다 안 나거나 몇 개만 나기도 해요.' }
+  };
+  const MODE = {
+    baby:  { R: 140, seq: ['inc', 'inc', 'can', 'mol', 'mol'] },
+    adult: { R: 160, seq: ['inc', 'inc', 'can', 'mol', 'mol', 'mol', 'mol'] },
+    wis:   { R: 160, seq: ['inc', 'inc', 'can', 'mol', 'mol', 'mol', 'mol', 'wis'] }
+  };
+  const molName = (m, k) => m === 'baby' ? '어금니' : (k < 5 ? '어금니 (작은어금니)' : '어금니 (큰어금니)');
+  let mode = 'baby', sel = null;
+  const seenK = new Set(), seenM = new Set(['baby']);
+  function shape(kind, g, fill) {
+    const w = KIND[kind].w;
+    if (kind === 'can') return el('path', { d: `M${-w / 2} 10 Q${-w / 2} -6 0 -14 Q${w / 2} -6 ${w / 2} 10 Q0 16 ${-w / 2} 10Z`, fill, class: 'tooth' }, g);
+    if (kind === 'inc') return el('rect', { x: -w / 2, y: -8, width: w, height: 16, rx: 6, fill, class: 'tooth' }, g);
+    const r = el('rect', { x: -w / 2, y: -w / 2, width: w, height: w, rx: 9, fill, class: 'tooth' }, g);
+    el('path', { d: `M-7 0H7M0 -7V7`, stroke: '#9ab8a4', 'stroke-width': 2, 'pointer-events': 'none' }, g);
+    return r;
+  }
+  function draw() {
+    const T = $('#teeth'); T.innerHTML = '';
+    const { R, seq } = MODE[mode], gap = 4;
+    const hs = mode === 'baby' ? seq : MODE.wis.seq;            // 어른 이 · 사랑니는 같은 자리에 그려 비교하기 쉽게
+    let tot = 0; hs.forEach(k => tot += KIND[k].w + gap);
+    const h = R * (1 - Math.cos((tot - KIND[hs.at(-1)].w / 2 - gap) / R));
+    [1, -1].forEach(jaw => {                                   // 1 = 위, -1 = 아래
+      const base = jaw === 1 ? 182 - h : 238 + h;               // 앞니가 놓일 높이
+      [1, -1].forEach(side => {
+        let s = 0;
+        seq.forEach((k, i) => {
+          const w = KIND[k].w; s += w / 2 + (i ? gap : gap / 2);
+          const t = s / R; s += w / 2;
+          const x = 200 + side * R * Math.sin(t), y = base + jaw * R * (1 - Math.cos(t));
+          const g = el('g', { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(side * jaw * t / D).toFixed(1)})` }, T);
+          const id = `${jaw}${side}${i}`;
+          const node = shape(k, g, KIND[k].fill);
+          if (sel === id) node.classList.add('sel');
+          g.onclick = () => pick(k, i, id);
+        });
+      });
+    });
+    const c = { inc: 0, can: 0, mol: 0, wis: 0 }; seq.forEach(k => c[k] += 4);
+    let L = ['inc', 'can', 'mol', 'wis'].filter(k => c[k]).map(k => `<span><i style="background:${KIND[k].fill}"></i>${KIND[k].name} ${c[k]}</span>`).join('');
+    $('#legend').innerHTML = L + `<span class="sum">모두 ${seq.length * 4}개</span>`;
+  }
+  function pick(k, i, id) {
+    sel = id; tone(600, .08);
+    const K = KIND[k], nm = k === 'mol' ? molName(mode, i) : K.name;
+    let t = `<b>${nm}</b><br>${K.job.replace(/b2>/g, 'u>')}`;
+    if (mode === 'baby') t += '<br>유치는 어릴 때 처음 나는 이라서, 빠지면 그 자리에 영구치가 나요.';
+    else if (k !== 'wis') t += '<br>영구치는 빠지면 다시 나지 않아요.';
+    $('#s1').innerHTML = t;
+    seenK.add(k === 'wis' ? 'mol' : k);
+    draw(); check();
+  }
+  function check() { const n = seenK.size + seenM.size; step('#st1', n); if (n === 6) finish(0); }
+  $$('.md').forEach(b => b.onclick = () => {
+    mode = b.dataset.m; sel = null; seenM.add(mode); pickOne('.md', b); tone(520, .08);
+    $('#s1').innerHTML = mode === 'baby' ? '<b>유치 20개</b><br>어릴 때 처음 나는 이예요. 6세 무렵부터 하나씩 빠져요.'
+      : mode === 'adult' ? '<b>어른 이 28개</b><br>어금니가 16개로 늘었어요. 작은어금니 8개와 큰어금니 8개예요.'
+      : '<b>사랑니까지 32개</b><br>가장 안쪽에 사랑니 4개가 다 나면 32개가 돼요.';
+    draw(); check();
+  });
+  draw(); check();
+})();
+
+/* ===== 이 단면 모양 (2 · 3번 화면이 함께 씀) ===== */
+const TOOTH = {
+  enamel: 'M124 218 C102 165 98 102 128 76 Q150 60 172 78 Q200 98 228 78 Q250 60 272 76 C302 102 298 165 276 218 Z',
+  dentin: 'M124 205 C116 150 120 108 142 96 Q160 86 174 100 Q200 118 226 100 Q240 86 258 96 C280 108 284 150 276 205 C274 260 264 310 252 360 Q240 380 226 360 C220 318 214 280 200 270 C186 280 180 318 174 360 Q160 380 148 360 C136 310 126 260 124 205 Z',
+  pulp: 'M172 140 Q186 130 200 144 Q214 130 228 140 C238 170 238 200 230 228 C238 270 244 310 240 346 L234 348 C226 306 216 268 200 256 C184 268 174 306 166 348 L160 346 C156 310 162 270 170 228 C162 200 162 170 172 140 Z'
+};
+function drawTooth(svg) {
+  el('rect', { width: 400, height: 420, fill: '#eef3ff' }, svg);
+  el('rect', { y: 232, width: 400, height: 188, fill: '#f9c6cf' }, svg);            // 잇몸
+  const g = {};
+  g.enamel = el('path', { d: TOOTH.enamel, fill: '#ffffff', stroke: '#9aa8bb', 'stroke-width': 2 }, svg);
+  g.dentin = el('path', { d: TOOTH.dentin, fill: '#fbe7b5', stroke: '#c9ab62', 'stroke-width': 2 }, svg);
+  g.pulp = el('path', { d: TOOTH.pulp, fill: '#ff8f8f', stroke: '#d65b5b', 'stroke-width': 2 }, svg);
+  return g;
+}
+
+/* ===== 2. 이의 속 ===== */
+(() => {
+  const svg = $('#cut'), g = drawTooth(svg);
+  el('text', { x: 50, y: 300, 'font-family': 'Jua', 'font-size': 18, fill: '#b5566a', 'text-anchor': 'middle' }, svg).textContent = '잇몸';
+  const INFO = {
+    enamel: ['법랑질', '이의 겉을 감싼 단단한 껍질이에요.<br>우리 몸에서 <u>가장 단단한</u> 부분이에요.', [300, 60], [262, 90]],
+    dentin: ['상아질', '법랑질 안쪽에 있는 층이에요.<br>이의 <u>대부분</u>을 이루어요.', [300, 175], [258, 175]],
+    pulp:   ['치수', '이 한가운데에 있어요.<br><u>신경과 핏줄</u>이 있는 곳이에요.', [70, 160], [180, 170]]
+  };
+  const seen = new Set();
+  for (const k in INFO) {
+    const [nm, , [tx, ty], [px, py]] = INFO[k];
+    el('line', { x1: tx + (tx > 200 ? -6 : 6), y1: ty - 6, x2: px, y2: py, stroke: '#33414f', 'stroke-width': 2, 'pointer-events': 'none' }, svg);
+    el('circle', { cx: px, cy: py, r: 4, fill: '#33414f', 'pointer-events': 'none' }, svg);
+    const t = el('text', { x: tx, y: ty, class: 'lbl2', fill: '#2a4fa6', 'text-anchor': tx > 200 ? 'start' : 'end' }, svg); t.textContent = nm;
+    g[k].classList.add('layer');
+    [g[k], t].forEach(n => n.onclick = () => {
+      for (const j in INFO) g[j].classList.toggle('sel', j === k);
+      tone(600, .08); seen.add(k);
+      $('#s2').innerHTML = `<b>${nm}</b><br>${INFO[k][1]}`;
+      step('#st2', seen.size); if (seen.size === 3) finish(1);
+    });
+  }
+})();
+
+/* ===== 3. 충치 막기 ===== */
+let decayDone = false, cleanDone = false;
+const check3 = () => { step('#st3', decayDone + cleanDone); if (decayDone && cleanDone) finish(2); };
+(() => {
+  const svg = $('#decay'); drawTooth(svg);
+  const cp = el('clipPath', { id: 'toothClip' }, el('defs', {}, svg));
+  el('path', { d: TOOTH.enamel }, cp); el('path', { d: TOOTH.dentin }, cp);
+  const hole = el('ellipse', { cx: 200, cy: 84, rx: 0, ry: 0, fill: '#3b2a22', 'clip-path': 'url(#toothClip)', class: 'fadein' }, svg);
+  hole.style.transition = 'rx .8s, ry .8s, cy .8s';
+  const sugar = el('g', { class: 'fadein', opacity: 0 }, svg), germs = el('g', { class: 'fadein', opacity: 0 }, svg), acid = el('g', { class: 'fadein', opacity: 0 }, svg);
+  [[160, 70], [184, 84], [214, 84], [238, 70], [200, 92], [150, 60], [250, 60]].forEach(([x, y]) => el('rect', { x: x - 5, y: y - 5, width: 10, height: 10, rx: 2, fill: '#ff9ed2', stroke: '#d0559a', 'stroke-width': 1.5, transform: `rotate(20 ${x} ${y})` }, sugar));
+  [[166, 50], [204, 62], [240, 48]].forEach(([x, y]) => {
+    el('ellipse', { cx: x, cy: y, rx: 16, ry: 10, fill: '#7cc576', stroke: '#3e8a3a', 'stroke-width': 2 }, germs);
+    el('circle', { cx: x - 5, cy: y - 2, r: 2, fill: '#1f4a1c' }, germs); el('circle', { cx: x + 5, cy: y - 2, r: 2, fill: '#1f4a1c' }, germs);
+  });
+  [[180, 76], [196, 80], [212, 76], [226, 82], [170, 88]].forEach(([x, y]) => el('path', { d: `M${x} ${y - 9} Q${x + 6} ${y} ${x} ${y + 4} Q${x - 6} ${y} ${x} ${y - 9}Z`, fill: '#ffb347', stroke: '#e07b00', 'stroke-width': 1.5 }, acid));
+  const lab = el('text', { x: 200, y: 30, 'text-anchor': 'middle', 'font-family': 'Jua', 'font-size': 18, fill: '#3e8a3a', class: 'fadein', opacity: 0 }, svg); lab.textContent = '뮤탄스균';
+  const S = [
+    ['깨끗한 이예요.<br>사탕을 먹으면 어떻게 될까요?', '사탕 먹기'],
+    ['이에 사탕의 <u>당</u>이 붙었어요.', '다음'],
+    ['입속에 사는 <u>뮤탄스균</u>이 당을 먹고 <u>산</u>을 만들어요.', '다음'],
+    ['산이 겉의 <u>법랑질</u>을 녹였어요. 작은 구멍이 생겼어요.', '다음'],
+    ['구멍이 <u>상아질</u>까지 깊어졌어요.', '다음'],
+    ['구멍이 <u>치수</u>까지 닿았어요.<br>신경이 있는 곳이라 몹시 아파요. 이렇게 이가 녹아 생긴 구멍이 <b>충치</b>예요.', '처음부터 다시']
+  ];
+  const H = [[0, 0, 84], [0, 0, 84], [0, 0, 84], [10, 9, 90], [18, 22, 106], [23, 36, 118]];  // rx, ry, cy
+  let n = 0;
+  function draw() {
+    const [rx, ry, cy] = H[n];
+    hole.setAttribute('rx', rx); hole.setAttribute('ry', ry); hole.setAttribute('cy', cy);
+    sugar.setAttribute('opacity', n === 1 || n === 2 ? 1 : 0);
+    germs.setAttribute('opacity', n >= 2 ? 1 : 0); lab.setAttribute('opacity', n >= 2 ? 1 : 0);
+    acid.setAttribute('opacity', n >= 2 ? 1 : 0);
+    $('#s3a').innerHTML = S[n][0]; $('#dNext').textContent = S[n][1];
+    if (n === 5 && !decayDone) { decayDone = true; good(); check3(); }
+  }
+  $('#dNext').onclick = () => { n = (n + 1) % S.length; tone(n === 5 ? 260 : 500 + n * 40, .15); draw(); };
+  draw();
+})();
+(() => {
+  const svg = $('#clean');
+  el('rect', { width: 400, height: 260, fill: '#eef3ff' }, svg);
+  el('path', { d: 'M0 200 Q100 180 200 200 Q300 180 400 200 V260 H0Z', fill: '#f9c6cf' }, svg);     // 잇몸
+  [[30, 110], [145, 110], [260, 110]].forEach(([x, w]) => el('rect', { x, y: 40, width: w, height: 180, rx: 30, fill: '#fff', stroke: '#9aa8bb', 'stroke-width': 3 }, svg));
+  el('text', { x: 200, y: 250, 'text-anchor': 'middle', 'font-family': 'Jua', 'font-size': 16, fill: '#b5566a' }, svg).textContent = '이 사이에도 세균이 숨어 있어요';
+  // [x, y, 이 사이인가]
+  const G = [[70, 80, 0], [105, 150, 0], [180, 70, 0], [215, 130, 0], [190, 175, 0], [300, 85, 0], [330, 160, 0],
+             [142, 105, 1], [142, 170, 1], [257, 95, 1], [257, 160, 1]];
+  let left = G.length; const tool = { v: 'brush' };
+  const msg = () => { $('#s3b').innerHTML = left ? `남은 뮤탄스균 <b>${left}</b>마리` : '세균이 모두 없어졌어요!<br>이 겉은 칫솔로, 이 사이는 치실로 닦았어요.'; };
+  G.forEach(([x, y, gap]) => {
+    const g = el('g', { class: 'germ' }, svg);
+    el('ellipse', { cx: x, cy: y, rx: gap ? 10 : 16, ry: gap ? 14 : 11, fill: '#7cc576', stroke: '#3e8a3a', 'stroke-width': 2 }, g);
+    el('circle', { cx: x - 4, cy: y - 2, r: 2, fill: '#1f4a1c' }, g); el('circle', { cx: x + 4, cy: y - 2, r: 2, fill: '#1f4a1c' }, g);
+    el('circle', { cx: x, cy: y, r: 24, fill: 'transparent' }, g);                    // 누르기 쉽게 넓힘
+    g.onclick = () => {
+      if (gap && tool.v === 'brush') { bad(); $('#s3b').innerHTML = '이 사이는 칫솔이 잘 닿지 않아요.<br><b>치실</b>로 바꿔 보세요!'; return; }
+      if (!gap && tool.v === 'floss') { bad(); $('#s3b').innerHTML = '이 겉은 <b>칫솔</b>로 닦아요.'; return; }
+      g.classList.add('gone'); tone(700, .08); left--; msg();
+      if (!left && !cleanDone) { cleanDone = true; check3(); }
+    };
+  });
+  $$('.tl').forEach(b => b.onclick = () => { tool.v = b.dataset.t; pickOne('.tl', b); tone(520, .08); });
+  msg();
+})();
+
+/* ===== 4. 퀴즈 (교재 3 · 12쪽 OX) ===== */
+(() => {
+  const Q = [
+    ['유치는 어릴 때 처음 나는 이다.', true, '맞아요! 유치는 어릴 때 처음 나는 이로, 젖니라고도 해요.', '유치는 어릴 때 처음 나는 이예요. 빠지면 그 자리에 영구치가 나요.'],
+    ['영구치는 빠지면 다시 난다.', false, '맞아요! 영구치는 빠지면 다시 나지 않아요.', '영구치는 빠지면 다시 나지 않아요. 그래서 잘 지켜야 해요.'],
+    ['어금니는 끝이 뾰족해 음식을 찢는다.', false, '맞아요! 끝이 뾰족해 음식을 찢는 이는 송곳니예요.', '끝이 뾰족해 음식을 찢는 이는 송곳니예요. 어금니는 음식을 갈아 부숴요.'],
+    ['법랑질은 우리 몸에서 가장 단단한 부분이다.', true, '맞아요! 이의 겉을 감싼 법랑질은 몸에서 가장 단단해요.', '이의 겉을 감싼 법랑질은 우리 몸에서 가장 단단한 부분이에요.'],
+    ['충치는 세균이 만든 산이 이를 녹여 생긴다.', true, '맞아요! 뮤탄스균이 당을 먹고 만든 산이 이를 녹여요.', '충치는 세균이 만든 산이 이를 녹여 생긴 구멍이에요.'],
+    ['치실은 칫솔이 닿지 않는 이 사이를 닦지 못한다.', false, '맞아요! 치실은 칫솔이 잘 닿지 않는 이 사이를 닦아요.', '치실은 칫솔이 잘 닿지 않는 이 사이를 닦는 실이에요.']
+  ];
+  let left = Q.length;
+  Q.forEach(([q, ans, ok, no], i) => {
+    const box = document.createElement('div'); box.className = 'qz';
+    box.innerHTML = `<h3>${i + 1}. ${q}</h3><div class="opts"></div><div class="why"></div>`;
+    const why = box.querySelector('.why'); let solved = false;
+    [['O 맞아요', true], ['X 틀려요', false]].forEach(([label, v]) => {
+      const b = document.createElement('button'); b.className = 'opt'; b.textContent = label;
+      b.onclick = () => {
+        if (solved) return;
+        if (v !== ans) { bad(); b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); why.className = 'why on bad'; why.textContent = no; return; }
+        solved = true; good(); b.classList.add('right'); why.className = 'why on good'; why.textContent = ok;
+        if (--left === 0) finish(3);
+      };
+      box.querySelector('.opts').append(b);
+    });
+    $('#quiz').append(box);
+  });
+})();
+</script>
+</body>
+</html>
